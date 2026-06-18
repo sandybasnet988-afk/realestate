@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homes Real Estate</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Homes Real Estate">
+        <img class="brand-logo" src="assets/logo.png" alt="Homes logo" width="40" height="40" />
+        <div>
+          <div class="brand-name">Homes</div>
+          <div class="brand-tag">Real Estate</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" type="button">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#featured" class="active">Featured</a></li>
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-brown" href="#contact">Request a Tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Find your next home</div>
+          <h1>Premium homes, trusted guidance.</h1>
+          <p>
+            Welcome to <strong>Homes</strong> — discover beautiful properties, compare prices, and
+            book tours in minutes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-cream" href="#properties">Explore Properties</a>
+            <a class="btn btn-link" href="#featured">See Featured</a>
+          </div>
+
+          <div class="hero-stats" role="list" aria-label="Company highlights">
+            <div class="stat" role="listitem"><span class="num">120+</span><span class="lbl">Homes Sold</span></div>
+            <div class="stat" role="listitem"><span class="num">18</span><span class="lbl">Cities Served</span></div>
+            <div class="stat" role="listitem"><span class="num">4.9★</span><span class="lbl">Client Rating</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Property search">
+          <div class="card-top">
+            <div>
+              <div class="card-title">Quick Search</div>
+              <div class="card-sub">Filter homes by location and budget</div>
+            </div>
+            <div class="chip">Updated today</div>
+          </div>
+
+          <form id="searchForm" class="search-form">
+            <label>
+              <span>Location</span>
+              <input id="location" type="text" placeholder="e.g., Austin" autocomplete="off" />
+            </label>
+            <label>
+              <span>Property Type</span>
+              <select id="type">
+                <option value="any">Any</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="villa">Villa</option>
+              </select>
+            </label>
+            <label>
+              <span>Max Budget</span>
+              <input id="budget" type="range" min="100000" max="1200000" step="5000" value="600000" />
+              <div class="range-row">
+                <span class="range-min">$100K</span>
+                <span class="range-val" id="budgetVal">$600K</span>
+                <span class="range-max">$1.2M</span>
+              </div>
+            </label>
+            <button class="btn btn-brown" type="submit">Search Homes</button>
+          </form>
+
+          <div class="search-results" aria-live="polite">
+            <div class="results-head">
+              <div class="results-title">Top Matches</div>
+              <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+            </div>
+            <div id="results" class="property-grid" aria-label="Search results">
+              <!-- injected by JS -->
+            </div>
+            <div class="empty" id="emptyState" hidden>
+              No matches found. Try adjusting your filters.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bg" aria-hidden="true"></div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Listings</h2>
+            <p>Hand-picked homes with great locations and modern finishes.</p>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-cream" href="#properties">View All</a>
+          </div>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section id="properties" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Properties</h2>
+            <p>Browse by type, compare prices, and save your favorites.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="segmented" role="group" aria-label="Property type">
+              <button type="button" class="seg-btn is-active" data-filter="all">All</button>
+              <button type="button" class="seg-btn" data-filter="house">House</button>
+              <button type="button" class="seg-btn" data-filter="apartment">Apartment</button>
+              <button type="button" class="seg-btn" data-filter="villa">Villa</button>
+            </div>
+          </div>
+          <div class="toolbar-right">
+            <button id="sortBtn" class="btn btn-ghost" type="button" aria-label="Sort by price">
+              Sort: <span id="sortLabel">Price (Low → High)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="property-grid" id="propertyGrid" aria-label="Property listings"></div>
+      </div>
+    </section>
+
+    <section id="agents" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Meet Our Agents</h2>
+            <p>Experienced professionals who make buying and selling easy.</p>
+          </div>
+        </div>
+
+        <div class="agent-grid">
+          <article class="agent">
+            <img src="assets/agent-1.jpg" alt="Agent profile" loading="lazy" />
+            <div class="agent-body">
+              <h3>Sarah Nguyen</h3>
+              <p>Residential Specialist</p>
+              <div class="meta">12 years • Negotiation expert</div>
+            </div>
+          </article>
+          <article class="agent">
+            <img src="assets/agent-2.jpg" alt="Agent profile" loading="lazy" />
+            <div class="agent-body">
+              <h3>Michael Brown</h3>
+              <p>Luxury & Investment</p>
+              <div class="meta">10 years • Market insights</div>
+            </div>
+          </article>
+          <article class="agent">
+            <img src="assets/agent-3.jpg" alt="Agent profile" loading="lazy" />
+            <div class="agent-body">
+              <h3>Emily Johnson</h3>
+              <p>First-Time Buyers</p>
+              <div class="meta">9 years • Clear guidance</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="pill">Book a tour</div>
+          <h2>Get in touch with Homes</h2>
+          <p>
+            Tell us what you’re looking for and we’ll recommend the best matches.
+          </p>
+          <div class="contact-details">
+            <div class="detail"><span class="dot"></span> Phone: (555) 123-4567</div>
+            <div class="detail"><span class="dot"></span> Email: hello@homes.example</div>
+            <div class="detail"><span class="dot"></span> Hours: Mon–Sat, 9am–6pm</div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form" autocomplete="on">
+          <div class="row">
+            <label>
+              <span>Full Name</span>
+              <input type="text" name="name" required placeholder="Your name" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" required placeholder="you@example.com" />
+            </label>
+          </div>
+          <label>
+            <span>Message</span>
+            <textarea name="message" required placeholder="I’d like to book a tour for..."></textarea>
+          </label>
+          <button class="btn btn-brown" type="submit">Send Message</button>
+          <div class="form-note" id="formNote" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="Homes logo" width="34" height="34" />
+          <div>
+            <div class="footer-name">Homes</div>
+            <div class="footer-sub">Real Estate</div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#featured">Featured</a>
+          <a href="#properties">Properties</a>
+          <a href="#agents">Agents</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-copy">© <span id="year"></span> Homes. All rights reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
